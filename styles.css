@@ -1,0 +1,599 @@
+/* ---------------- RESET ---------------- */
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+
+display:flex;
+flex-direction:column;
+min-height:100vh;
+
+overflow-x:hidden;
+
+/* fondo SIEMPRE gris */
+background:#f0f0f0;
+}
+
+
+/* ---------------- NAV ---------------- */
+
+.nav{
+display:flex;
+width:100%;
+padding:10px 20px 0 20px;
+gap:6px;
+}
+
+
+/* pestañas */
+
+.tab{
+flex:1;
+text-align:center;
+
+text-decoration:none;
+padding:10px 0;
+font-size:13px;
+font-weight:600;
+color:#4b6ea8;
+
+border-radius:12px 12px 0 0;
+margin-bottom:-2px;
+
+box-shadow:0 -2px 5px rgba(0,0,0,0.05);
+
+/* transición */
+transition:all 0.2s ease;
+}
+
+
+/* COLORES BASE (apagados) */
+
+.tab.inicio{ background:#dcdcdc; }
+.tab.proyectos{ background:#f5b6c1; }
+.tab.proceso{ background:#bfe0ea; }
+.tab.ensayos{ background:#f2c7d2; }
+.tab.sketch{ background:#d6ccf5; }
+.tab.galeria{ background:#f5cfa0; }
+
+
+/* hover */
+
+.tab:hover{
+transform:translateY(-2px);
+}
+
+
+/* ---------------- HERO (FOLDER) ---------------- */
+
+.hero{
+flex:1;
+position:relative;
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+padding:20px;
+
+/* conexión con pestaña */
+border-radius:0 18px 18px 18px;
+
+box-shadow:0 4px 10px rgba(0,0,0,0.08);
+
+transition: background 0.3s ease;
+}
+
+
+/* ---------------- COLORES POR SECCIÓN ---------------- */
+
+body.inicio .hero{
+background:#e6e6e6;
+}
+
+body.proyectos .hero{
+background:pink;
+}
+
+body.proceso .hero{
+background:#cde7f0;
+}
+
+body.ensayos .hero{
+background:#f7d6e0;
+}
+
+body.sketch .hero{
+background:#e4d9ff;
+}
+
+body.galeria .hero{
+background:#ffd6a5;
+}
+
+
+/* ---------------- PESTAÑA ACTIVA (SINCRONIZADA) ---------------- */
+
+body.inicio .tab.inicio,
+body.proyectos .tab.proyectos,
+body.proceso .tab.proceso,
+body.ensayos .tab.ensayos,
+body.sketch .tab.sketch,
+body.galeria .tab.galeria{
+transform:translateY(3px);
+box-shadow:none;
+z-index:3;
+}
+
+/* color activo = mismo que hero */
+
+body.inicio .tab.inicio{ background:#e6e6e6; }
+body.proyectos .tab.proyectos{ background:pink; }
+body.proceso .tab.proceso{ background:#cde7f0; }
+body.ensayos .tab.ensayos{ background:#f7d6e0; }
+body.sketch .tab.sketch{ background:#e4d9ff; }
+body.galeria .tab.galeria{ background:#ffd6a5; }
+
+
+/* ---------------- LOGO ---------------- */
+
+.logo{
+position:absolute;
+top:60px;
+left:60px;
+
+width:400px;
+height:auto;
+}
+
+
+/* ---------------- JIMENA ---------------- */
+
+.jimena{
+position:absolute;
+top:10px;
+left:880px;
+
+width:480px;
+height:auto;
+}
+
+
+/* ---------------- FOOTER ---------------- */
+
+.footer{
+background:#eeeeee;
+text-align:center;
+padding:10px;
+font-size:12px;
+color:#000000;
+}
+
+
+/* ---------------- GRID ---------------- */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+gap:20px;
+width:100%;
+max-width:1000px;
+}
+
+
+/* ---------------- CARD ---------------- */
+
+.card{
+display:block;
+color:inherit;
+text-decoration:none;
+position:relative;
+overflow:hidden;
+border-radius:12px;
+cursor:pointer;
+
+box-shadow:0 4px 8px rgba(0,0,0,0.1);
+}
+
+
+/* ---------------- IMAGE CARD ---------------- */
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+display:block;
+
+filter: blur(3px) brightness(0.7);
+transition:0.3s;
+}
+
+.card:hover img{
+filter: blur(0) brightness(1);
+transform:scale(1.05);
+}
+
+
+/* overlay */
+
+.overlay{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+
+background:rgba(0,0,0,0.5);
+color:white;
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+
+opacity:0;
+transition:0.3s;
+padding:15px;
+}
+
+.card:hover .overlay{
+opacity:1;
+}
+
+
+/* texto */
+
+.overlay h3{
+margin:0;
+font-size:18px;
+}
+
+.overlay p{
+font-size:13px;
+margin-top:5px;
+}
+
+
+/* ---------------- PROYECTO ---------------- */
+
+.proyecto{
+display:flex;
+justify-content:space-between;
+align-items:flex-start;
+gap:40px;
+max-width:1100px;
+width:100%;
+}
+
+.info{
+flex:1;
+min-width:500px;
+}
+
+.info h1{
+font-size:48px;
+font-weight:800;
+letter-spacing:2px;
+margin-bottom:10px;
+}
+
+.info p{
+font-size:16px;
+line-height:1.6;
+max-width:500px;
+color:#333;
+}
+
+
+/* ---------------- MEDIA ---------------- */
+
+.media{
+width:100%;
+display:flex;
+flex-wrap:nowrap;
+gap:15px;
+align-items:center;
+}
+
+.media img{
+max-width:100%;
+height:auto;
+object-fit:contain;
+}
+
+
+/* single */
+
+.media-single{
+display:flex;
+justify-content:flex-end;
+align-items:center;
+}
+
+.media-single img{
+max-width:400px;
+max-height:300px;
+}
+
+
+/* señalética */
+
+.media-3{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+}
+
+.media-3 img{
+width:100%;
+height:250px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.media-3 img:nth-child(3){
+grid-column:1 / span 2;
+height:280px;
+}
+
+
+/* eloy */
+
+.media-eloy{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+}
+
+.media-eloy img{
+width:100%;
+border-radius:10px;
+transition:0.3s;
+}
+
+.media-eloy img:hover{
+transform:scale(1.05);
+}
+
+
+/* sketch */
+
+.media-sketch{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:15px;
+}
+
+.media-sketch img{
+width:100%;
+height:250px;
+object-fit:cover;
+border-radius:10px;
+}
+
+
+/* galeria */
+
+.media-gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:15px;
+}
+
+.media-gallery img{
+width:100%;
+height:250px;
+object-fit:cover;
+border-radius:10px;
+}
+
+
+/* links ensayo */
+
+.link-ensayo{
+display:inline-block;
+margin-top:15px;
+text-decoration:none;
+font-weight:600;
+color:#4b6ea8;
+border-bottom:2px solid transparent;
+transition:0.2s;
+}
+
+.link-ensayo:hover{
+border-bottom:2px solid #4b6ea8;
+}
+
+.ensayos-container{
+  display:flex;
+  gap:30px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.ensayo-card{
+  background:white;
+  padding:25px;
+  border-radius:16px;
+  width:300px;
+
+  box-shadow:0 6px 15px rgba(0,0,0,0.1);
+  transition:0.3s;
+}
+
+.ensayo-card:hover{
+  transform:translateY(-5px);
+}
+
+/* ---------------- MOBILE ---------------- */
+
+@media (max-width:768px){
+
+/* NAV (intocable) */
+.nav{
+position:fixed;
+top:50%;
+right:0;
+transform:translateY(-50%);
+flex-direction:column;
+align-items:flex-end;
+gap:10px;
+z-index:100;
+pointer-events:none;
+}
+
+.tab{
+width:70px;
+height:120px;
+display:flex;
+align-items:center;
+justify-content:center;
+writing-mode:vertical-rl;
+border-radius:0 12px 12px 0;
+font-size:12px;
+pointer-events:auto;
+}
+
+/* compensación para el nav */
+body{
+padding-right:90px;
+}
+
+/* HERO */
+.hero{
+padding:20px;
+}
+
+/* LOGOS */
+.logo,
+.jimena{
+position:relative;
+width:100%;
+max-width:250px;
+left:0;
+top:0;
+margin-bottom:10px;
+}
+
+/* PROYECTO (estructura intacta) */
+.proyecto{
+flex-direction:column;
+align-items:center;
+text-align:center;
+gap:25px;
+}
+
+/* FIX REAL */
+.info{
+flex:1;
+min-width:0; 
+width:100%;
+max-width:100%;
+margin:0 auto;
+padding:15px;
+box-sizing:border-box;
+
+background:white;
+border-radius:12px;
+box-shadow:0 4px 10px rgba(0,0,0,0.08);
+
+word-wrap:break-word;
+overflow-wrap:break-word;
+}
+
+/* texto */
+.info h1{
+font-size:14px;
+margin-bottom:10px;
+}
+
+.info p{
+font-size:14px;
+line-height:1.6;
+text-align:justify;
+}
+
+/* GRID */
+.grid{
+grid-template-columns:1fr;
+padding:10px;
+}
+
+/* CARDS */
+.card{
+display:block;
+position:relative;
+z-index:1;
+width:100%;
+}
+
+/* imagen */
+.card img{
+width:100%;
+height:auto;
+object-fit:cover;
+filter:none;
+}
+
+/* overlay */
+.overlay{
+opacity:1;
+background:rgba(0,0,0,0.3);
+pointer-events:none;
+}
+
+/* CONTENEDORES DE IMÁGENES (TODO EN COLUMNA) */
+.media,
+.media-3,
+.media-eloy,
+.media-sketch,
+.media-gallery{
+display:flex !important;
+flex-direction:column !important;
+align-items:stretch;
+gap:12px;
+}
+
+/* IMÁGENES UNIFORMES (FIX PROCESOS) */
+.media img,
+.media-3 img,
+.media-eloy img,
+.media-sketch img,
+.media-gallery img{
+width:100%;
+height:auto !important;
+object-fit:cover;
+display:block;
+margin:0;
+border-radius:10px;
+}
+
+/* SOLO FIX PARA media-single */
+.media-single{
+display:flex;
+justify-content:center;   
+align-items:flex-start;  
+width:100%;
+max-width:calc(100% - 90px);
+margin:0 auto;
+}
+
+.media-single img{
+width:100%;
+max-width:100%;
+height:auto;
+display:block;
+}
+
+/* seguridad */
+img{
+max-width:100%;
+}
+
+}
